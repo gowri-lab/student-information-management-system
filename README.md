@@ -61,7 +61,7 @@ PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/student_info_system
 JWT_SECRET=replace_with_a_strong_secret_key
 JWT_EXPIRES_IN=7d
-ADMIN_AUTH_CODE=SIMS-ADMIN-2026
+ADMIN_AUTH_CODE=your-admin-code-here
 CLIENT_URL=http://localhost:5173
 ```
 
@@ -103,7 +103,7 @@ Open `http://localhost:5173` in your browser.
 ### 3. First Admin Registration
 
 1. Click **Register Admin** on the login page.
-2. Enter your full name, email, password, and the **Admin Authorization Code** configured in `backend/.env` (`ADMIN_AUTH_CODE`, default in `.env.example` is `SIMS-ADMIN-2026`).
+2. Enter your full name, email, password, and the **Admin Authorization Code** configured in `backend/.env` (`ADMIN_AUTH_CODE`, default in `.env.example` is placeholder in .env.example).
 3. Once registered, you will be signed in and redirected to the Admin Dashboard.
 
 ## Running Tests
