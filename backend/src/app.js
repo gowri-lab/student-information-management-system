@@ -1,4 +1,3 @@
-const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -48,6 +47,12 @@ app.use('/api/reports', reportRoutes);
 
 app.use('/api/*', (_req, res) => {
   res.status(404).json({ success: false, message: 'API endpoint not found.' });
+});
+
+const frontendDist = path.join(__dirname, '../../frontend/dist');
+app.use(express.static(frontendDist));
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(frontendDist, 'index.html'));
 });
 
 app.use(errorHandler);
