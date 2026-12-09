@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
 
 function signToken(admin) {
-  const secret = process.env.JWT_SECRET || 'sims_dev_fallback_secret';
+  const secret = process.env.JWT_SECRET;
   const expiresIn = process.env.JWT_EXPIRES_IN || '7d';
   return jwt.sign({ id: admin._id, role: admin.role }, secret, { expiresIn });
 }
@@ -25,7 +25,7 @@ function serializeAdmin(admin) {
 async function registerAdmin(req, res, next) {
   try {
     const { fullName, email, password, designation, authCode } = req.body;
-    const expectedCode = process.env.ADMIN_AUTH_CODE || 'SIMS-ADMIN-2026';
+    const expectedCode = process.env.ADMIN_AUTH_CODE;
 
     if (!authCode || authCode.trim() !== expectedCode) {
       return res.status(403).json({
